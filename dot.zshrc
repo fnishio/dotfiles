@@ -142,6 +142,6 @@ case ${OSTYPE} in
 esac
 
 # start & attach screen session
-if ! [[ ${TERM} =~ 'screen' ]]; then
-  exec screen -d -R
-fi
+#if ! [[ ${TERM} =~ 'screen' ]]; then
+#  exec screen -d -R
+#fi
