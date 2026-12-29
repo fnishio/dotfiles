@@ -2,7 +2,8 @@
 # .zshenv - environment vars
 
 ### Editor
-export EDITOR=vim
+#export EDITOR=vim
+export EDITOR=vi
 export PAGER=lv
 export LV='-c -l'
 
@@ -13,6 +14,7 @@ typeset -U path
 path=(
   /usr/local/bin(N-/)
   $path
+  /usr/sbin
 )
 
 ### OS Type
