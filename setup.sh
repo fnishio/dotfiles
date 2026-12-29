@@ -1,6 +1,7 @@
 #!/bin/sh
 
 DOTFILES_DIR=$(cd $(dirname $0); pwd)
+GITCONFIG_LOCAL=${HOME}/.gitconfig.local
 
 function link() {
   SRC_FILE=${DOTFILES_DIR/#${HOME}/.}/$1
@@ -23,11 +24,11 @@ for file in ${DOTFILES_DIR}/dot.*; do
   link `basename $file`
 done
 
-###
-### .vimrc uses dein,
-### then setup dein
-if [ ! -d ~/.cache/deni ]; then
-  curl https://raw.githubusercontent.com/Shougo/dein.vim/master/bin/installer.sh > ${DOTFILES_DIR}/installer.sh
-  sh ${DOTFILES_DIR}/installer.sh ~/.cache/dein
-  rm ${DOTFILES_DIR}/installer.sh
+# create .gitconfig.local
+if [ ! -f ${GITCONFIG_LOCAL} ]; then
+  cat <<EOF > ${GITCONFIG_LOCAL}
+[user]
+        email = foo@bar
+        name = Foo Bar
+EOF
 fi
